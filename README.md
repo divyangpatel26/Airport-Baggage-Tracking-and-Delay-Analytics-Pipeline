@@ -4,7 +4,7 @@ A junior data engineer portfolio project using Python, PySpark, AWS S3, Databric
 
 ## Architecture
 
-![Architecture](docs/architecture.svg)
+![Architecture](docs/diagram.png)
 
 - **Landing:** four source datasets on private AWS S3.
 - **Bronze:** CSV snapshots and incremental JSON scan ingestion with Auto Loader.
@@ -90,6 +90,7 @@ Official instructions: https://docs.databricks.com/aws/en/connect/unity-catalog/
 
 Import the six .py files under notebooks as Databricks source notebooks (or use a Git folder). Attach supported compute.
 Run 00_setup manually with:
+
 - catalog: baggage_dev (or another authorized, isolated project catalog)
 - landing_s3: s3://YOUR-UNIQUE-BUCKET/landing/
 
@@ -97,13 +98,13 @@ The setup creates four schemas and two volumes: bronze.landing (external, read-o
 
 ## 5. Run notebooks in sequence
 
-| Notebook | Purpose |
-|---|---|
-| 01_bronze | Read reference CSVs, append unseen NDJSON files using Auto Loader |
-| 02_silver | Validate, quarantine, join, calculate intervals and baggage journeys |
-| 02a_silver_quality | Verify and audit Silver; stop on critical failure |
-| 03_gold | Aggregate business metrics |
-| 04_data_quality | Reconcile Gold totals and status counts |
+| Notebook           | Purpose                                                              |
+| ------------------ | -------------------------------------------------------------------- |
+| 01_bronze          | Read reference CSVs, append unseen NDJSON files using Auto Loader    |
+| 02_silver          | Validate, quarantine, join, calculate intervals and baggage journeys |
+| 02a_silver_quality | Verify and audit Silver; stop on critical failure                    |
+| 03_gold            | Aggregate business metrics                                           |
+| 04_data_quality    | Reconcile Gold totals and status counts                              |
 
 Set the same catalog widget in each notebook. Bronze should contain 50,000 scans and 10,000 bags after day one. All generated reference rows should remain valid. Audit quarantine plus clean scans must equal raw scans.
 
@@ -147,6 +148,7 @@ See https://docs.databricks.com/aws/en/dev-tools/bundles/jobs-tutorial
 ## 8. SQL dashboard
 
 Use the SQL queries in sql/analytics.sql. Create an AI/BI dashboard with a supported SQL warehouse:
+
 - KPI cards: all bags, on-time, delayed, missing.
 - Daily volume line chart using service_date.
 - Airport and airline bar charts (weighted rates).
