@@ -1,0 +1,12 @@
+bundle:
+  name: airport_baggage_pipeline
+include:
+  - resources/*.yml
+variables:
+  catalog:
+    description: Unity Catalog catalog created during setup
+    default: baggage_dev
+targets:
+  dev:
+    default: true
+    mode: development

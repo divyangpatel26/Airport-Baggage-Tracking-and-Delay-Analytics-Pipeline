@@ -1,0 +1,9 @@
+generated_data/
+smoke_data/
+.venv/
+__pycache__/
+.pytest_cache/
+.databricks/
+.env
+.DS_Store
+spark-warehouse/
